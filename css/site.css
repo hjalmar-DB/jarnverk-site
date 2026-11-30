@@ -45,13 +45,16 @@ nav a.nl[aria-current="page"]::after{content:"";position:absolute;left:10px;righ
 nav .btn{margin-left:8px;padding-inline:14px;font-size:16px}
 
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero-in{padding:clamp(56px,8vw,104px) 0 clamp(64px,8vw,112px);max-width:760px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(48px,7vw,88px) 0}
+.hero-in{padding:0;max-width:none}
 .kicker{font-family:var(--display);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-size:15px;margin:0 0 16px}
 .hero h1{font-size:clamp(46px,8vw,92px);margin:0 0 20px}
 .hero .sub{font-size:clamp(18px,2vw,21px);max-width:38rem;margin:0 0 28px;color:var(--text)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero-note{margin:28px 0 0;color:var(--muted);font-size:16px}
-.hero-mark{position:absolute;right:5vw;top:18%;width:min(240px,28vw);aspect-ratio:1;border:1px solid var(--line);border-left:8px solid var(--accent);pointer-events:none}
+.yard{margin:0 0 32px}
+.hero .yard{margin:0}
+.yard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 68%;display:block;background:var(--bg2);border-left:8px solid var(--accent)}
 .rule{height:10px;background:repeating-linear-gradient(-45deg,var(--accent) 0 14px,#111 14px 28px)}
 
 section{padding:clamp(56px,7vw,88px) 0}
@@ -160,7 +163,7 @@ footer{border-top:6px solid var(--accent);padding:48px 0 28px;background:var(--b
   nav ul{flex-direction:column;align-items:stretch;padding:8px 20px 18px}
   nav a.nl{font-size:22px;padding:0}
   nav .btn{margin:12px 0 0;width:100%}
-  .hero-mark{display:none}
+  .hero-grid{grid-template-columns:1fr;padding:clamp(36px,8vw,56px) 0}
   .split,.cta-grid,.steps{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr 1fr}
 }
