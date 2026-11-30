@@ -15,8 +15,6 @@
   - Keyrsla: `cd api && npm install && npm start`. Þjónninn hlustar á `0.0.0.0:$PORT`.
   - Prófa: `cd api && npm test`.
 - Raunveruleg verkefni: heiti, ár, tegund, stutt lýsing, heimild til að nefna verkkaupa og staðsetningu, forsíðumynd og fleiri myndir. Setja í `js/projects.js` með `published: true`. Þá birtast listi, sía, myndir og `/verkefni/verk/?id=`. Engin drög eru í þeirri skrá.
-- Ljósmyndir af vélunum sjálfum, og tegund eða gerð þar sem hún á við. Ekki útskýra fjarveru myndanna á síðunni.
-- Starfsfólk: nöfn, starfsheiti, myndir og stutt kynning. Ekkert teymi er á síðunni.
 - Saga, áherslur og öryggisferlar eða vottanir, ef þau eiga að birtast.
 - Samfélagsmiðlar, ef þeir eru til.
 - Heimild til að halda merkjum Veitna, HS Veitna, Bláa lónsins og Ístaks á síðunni.
@@ -27,9 +25,14 @@
 
 - Kennitala 650914-0660, Ármúli 24, 108 Reykjavík, jarnverk.is.
 - Þjónusta: lagnaþjónusta í jörðu, jarðvegsþjónusta, yfirborðsfrágangur, húsgrunnar, drenlagnir, mokstur fyrir palla, snjóþjónusta.
-- Tækjalisti: vörubílar (fjöldi ekki tilgreindur, ekki skrifa það á síðuna), krókheysisbílar (fjöldi ekki tilgreindur), 4 hjólavélar, 1 beltavél 10 t, 2 beltavélar 5,7 t, 2 minigröfur, 2 vélhjólbörur, ásamt ýmsum öðrum búnaði.
+- Tækjategundir: vörubílar, krókheysisbílar, hjólavélar, beltavélar, minigröfur, vélhjólbörur og ýmis annar búnaður. Engar tölur eða gerðir.
 - Viðskiptavinir: Veitur, HS Veitur, Bláa lónið, Ístak.
 - Snjór á forsíðu frá 1. nóvember til 31. mars. Slökkt með hnappi eða `?snow=0`. Kveikt utan tímabils með `?snow=1`.
+
+## Ekki óskað eftir núna
+
+- Starfsfólk og teymiskynning. Enginn starfsmannalisti á að birtast.
+- Fjöldi, þyngd, gerð og fastur tækjalisti. Tækjakosturinn breytist. Ekki birta tölur, „stk.“, þyngd eða tegundarnúmer.
 
 ## Áður en vefurinn fer í loftið
 
