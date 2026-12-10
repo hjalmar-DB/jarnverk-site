@@ -10,13 +10,6 @@ services:
     buildCommand: node scripts/publish.mjs
     staticPublishPath: public
     pullRequestPreviewsEnabled: false
-    # Same-origin proxy so the form can POST /api/tilbod without leaving the site.
-    # The live preview service is not blueprint-synced, so this does not apply until
-    # the rule is added in the dashboard or the service is synced from this file.
-    routes:
-      - type: rewrite
-        source: /api/*
-        destination: https://jarnverk-api.onrender.com/api/*
     headers:
       - path: /*
         name: Strict-Transport-Security

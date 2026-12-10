@@ -38,6 +38,5 @@
 
 - Taka af `noindex` og `Disallow` í `robots.txt` þegar eigandi samþykkir útgáfu.
 - Fara yfir texta með eiganda. Fyrirsögn forsíðu er lýsandi. „Við leggjum grunninn.“ stendur í fæti.
-- Tengja formið við virkt pósthólf og prófa án þess að senda til viðskiptavinar.
+- Formið opnar tölvupóstforrit gestsins með fyrirspurn til jarnverk@jarnverk.is. Engin vefþjónusta tekur við.
 - Ekki vísa á `CREDITS.md` á síðunni. Birta ekki lagerljósmyndir sem verk fyrirtækisins.
-- Ákveða hvort `api/server.js` eigi að vera sérstök Render-þjónusta. Forskoðunin er kyrrstæð og nær ekki í `/api/tilbod` fyrr en þjónustan er tengd.

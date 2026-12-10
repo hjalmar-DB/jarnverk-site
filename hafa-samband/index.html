@@ -89,7 +89,7 @@
         <li>Kennitala 650914-0660</li>
       </ul>
     </div>
-    <form class="quote" id="tilbod" action="/api/tilbod" method="post" enctype="multipart/form-data" novalidate>
+    <form class="quote" id="tilbod" novalidate>
         <h2>Beiðni um tilboð</h2>
         <p class="form-intro">Reitir með stjörnu eru nauðsynlegir.</p>
         <p class="form-error" role="alert" tabindex="-1" hidden></p>
@@ -116,14 +116,10 @@
           <div><label for="upphaf">Áætlaður upphafsdagur</label><input id="upphaf" name="upphaf" type="date"></div>
           <div class="full"><label for="lysing">Lýsing á verkefninu *</label><textarea id="lysing" name="lysing" required></textarea></div>
           <div class="full"><label for="athugasemd">Aðrar athugasemdir</label><textarea id="athugasemd" name="athugasemd"></textarea></div>
-          <div class="full"><label for="skrar">Ljósmyndir, teikningar eða PDF</label><input id="skrar" name="skrar" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple><p class="hint">JPG, PNG, WEBP eða PDF. Hámark fimm skrár, mest 10 MB hver.</p></div>
         </div>
-        <p class="privacy">Í beiðninni eru nafn, netfang, símanúmer, staðsetning, lýsing og þær skrár sem þú velur.</p>
         <button class="btn" type="submit">Óska eftir tilboði</button>
-        <div class="success" tabindex="-1" hidden>
-          <h3>Beiðnin er send</h3>
-        </div>
-        <noscript><p>Til að senda beiðni þarf vafrinn að keyra skriftu.</p></noscript>
+        <p class="hint">Tölvupóstforritið þitt opnast með fyrirspurninni tilbúinni.</p>
+        <p class="hint"><a class="mail-fallback" href="mailto:jarnverk@jarnverk.is">jarnverk@jarnverk.is</a></p>
       </form>
   </div>
 </section>

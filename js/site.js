@@ -72,10 +72,13 @@
     });
   });
 
+  function fieldValue(form, name){
+    var el = form.querySelector("[name=" + name + "]");
+    return el ? String(el.value || "").trim() : "";
+  }
+
   function submitQuote(form){
     var err = form.querySelector(".form-error");
-    var okBox = form.querySelector(".success");
-    var button = form.querySelector("[type=submit]");
     if (err) { err.hidden = true; err.textContent = ""; }
     var honey = form.querySelector("[name=vefur]");
     if (honey && honey.value) {
@@ -86,13 +89,13 @@
     function need(name, label){
       var el = form.querySelector("[name=" + name + "]");
       if (!el) return;
-      var good = String(el.value || "").trim().length > 0;
+      var good = fieldValue(form, name).length > 0;
       el.setAttribute("aria-invalid", good ? "false" : "true");
       if (!good) missing.push(label);
     }
     need("nafn", "fullt nafn");
     var email = form.querySelector("[name=netfang]");
-    var emailValue = email ? email.value.trim() : "";
+    var emailValue = fieldValue(form, "netfang");
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
     if (email) email.setAttribute("aria-invalid", emailOk ? "false" : "true");
     if (!emailValue) missing.push("netfang");
@@ -101,73 +104,27 @@
     need("stadur", "staðsetningu");
     need("tegund", "tegund verkefnis");
     need("lysing", "lýsingu");
-    var notes = [];
-    var files = form.querySelector("[name=skrar]");
-    if (files && files.files) {
-      var allowed = {"image/jpeg":1,"image/png":1,"image/webp":1,"application/pdf":1};
-      var badType = false, badSize = false;
-      if (files.files.length > 5) notes.push("Ekki er hægt að hlaða upp fleiri en fimm skrám.");
-      for (var i = 0; i < files.files.length; i++) {
-        var f = files.files[i];
-        if (f.type && !allowed[f.type]) badType = true;
-        if (f.size > 10 * 1024 * 1024) badSize = true;
-      }
-      if (badType) notes.push("Aðeins má hlaða upp JPG, PNG, WEBP eða PDF.");
-      if (badSize) notes.push("Hver skrá má vera mest 10 MB.");
-    }
-    if (missing.length || notes.length) {
-      var text = notes.slice();
-      if (missing.length) text.unshift("Vantar " + joinOg(missing) + ".");
-      showError(form, err, text.join(" "));
+    if (missing.length) {
+      showError(form, err, "Vantar " + joinOg(missing) + ".");
       var first = form.querySelector("[aria-invalid=true]");
       if (first) first.focus();
       return;
     }
-    var buttonLabel = button ? button.textContent : "";
-    if (button) {
-      button.disabled = true;
-      button.setAttribute("aria-busy", "true");
-      button.textContent = "Sendi...";
-    }
-    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
-    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 75000);
-    var fetchOpts = { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } };
-    if (ctrl) fetchOpts.signal = ctrl.signal;
-    fetch(form.action || "/api/tilbod", fetchOpts)
-      .then(function(res){
-        return res.json().catch(function(){ return null; }).then(function(data){
-          return { status: res.status, data: data };
-        });
-      })
-      .then(function(result){
-        if (result.data && result.data.ok === true && result.status >= 200 && result.status < 300) {
-          if (okBox) okBox.hidden = false;
-          var fields = form.querySelector(".fields");
-          var intro = form.querySelector(".form-intro");
-          var privacy = form.querySelector(".privacy");
-          if (fields) fields.hidden = true;
-          if (intro) intro.hidden = true;
-          if (privacy) privacy.hidden = true;
-          if (button) button.hidden = true;
-          if (okBox) okBox.focus();
-          return;
-        }
-        var message = result.data && result.data.error
-          ? result.data.error
-          : "Ekki tókst að senda beiðnina. Reyndu aftur síðar.";
-        showError(form, err, message);
-      })
-      .catch(function(){
-        showError(form, err, "Ekki tókst að senda beiðnina. Reyndu aftur síðar.");
-      })
-      .then(function(){
-        clearTimeout(timer);
-        if (button && !button.hidden) {
-          button.disabled = false;
-          button.removeAttribute("aria-busy");
-          button.textContent = buttonLabel;
-        }
-      });
+    var typeLabel = TYPES[fieldValue(form, "tegund")] || "";
+    var rows = [
+      ["Nafn", fieldValue(form, "nafn")],
+      ["Fyrirtæki", fieldValue(form, "fyrirtaeki")],
+      ["Netfang", emailValue],
+      ["Sími", fieldValue(form, "simi")],
+      ["Staðsetning", fieldValue(form, "stadur")],
+      ["Tegund verks", typeLabel],
+      ["Áætlaður upphafsdagur", fieldValue(form, "upphaf")],
+      ["Lýsing", fieldValue(form, "lysing")],
+      ["Athugasemd", fieldValue(form, "athugasemd")]
+    ];
+    var body = rows.filter(function(row){ return row[1]; }).map(function(row){ return row[0] + ": " + row[1]; }).join("\n");
+    var subject = typeLabel ? "Fyrirspurn: " + typeLabel : "Fyrirspurn af jarnverk.is";
+    window.location.href = "mailto:jarnverk@jarnverk.is?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
   function showError(form, err, message){
