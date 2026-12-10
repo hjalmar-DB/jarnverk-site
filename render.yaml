@@ -32,6 +32,3 @@ services:
       - path: /*
         name: Cross-Origin-Opener-Policy
         value: same-origin
-      - path: /*
-        name: X-Robots-Tag
-        value: noindex, nofollow

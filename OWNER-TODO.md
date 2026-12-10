@@ -36,7 +36,6 @@
 
 ## Áður en vefurinn fer í loftið
 
-- Taka af `noindex` og `Disallow` í `robots.txt` þegar eigandi samþykkir útgáfu.
 - Fara yfir texta með eiganda. Fyrirsögn forsíðu er lýsandi. „Við leggjum grunninn.“ stendur í fæti.
 - Formið opnar tölvupóstforrit gestsins með fyrirspurn til jarnverk@jarnverk.is. Engin vefþjónusta tekur við.
 - Ekki vísa á `CREDITS.md` á síðunni. Birta ekki lagerljósmyndir sem verk fyrirtækisins.
