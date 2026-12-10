@@ -10,7 +10,7 @@
 | img/bulldozer.jpg | File:US Navy 070308-N-4740L-002 ... operates a bulldozer pushing piles of soil into place to create a protective berm.jpg | U.S. Navy photo by MC1 Nicholas Lingo | Public domain |
 | img/trench.jpg | File:Backfilling detention pipe trench east of Thomson Avenue in Long Island City, Queens. (CQ033, 11-15-2017) (38487119351).jpg | MTA Capital Construction Mega Projects | CC BY 2.0 |
 
-Images are placeholders for the pitch only. Replace with the client's own project photos before launch (CC BY images require attribution if kept).
+The stock files listed above are not used on the pages. The yard photographs on the site are the company's own.
 Photos show third-party machines/brands (e.g. Komatsu, JCB, CAT) and are not Járn verktakar's equipment.
 
 # Fonts (self-hosted, SIL OFL 1.1, via Fontsource)

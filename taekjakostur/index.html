@@ -1,112 +1,141 @@
 <!DOCTYPE html>
 <html lang="is">
 <head>
+<meta charset="utf-8">
 <script>
 (function(){
   var h=location.hostname;
   if(h==="jarnverktakar.is"||h==="www.jarnverktakar.is"||h==="www.jarnverk.is"){
     location.replace("https://jarnverk.is"+location.pathname+location.search+location.hash);
   }
+  var q=new URLSearchParams(location.search).get("snow");
+  var month=1;
+  try{
+    var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Atlantic/Reykjavik",month:"numeric"}).formatToParts(new Date());
+    for(var i=0;i<parts.length;i++) if(parts[i].type==="month") month=Number(parts[i].value);
+  }catch(e){ month=new Date().getUTCMonth()+1; }
+  var season=month===11||month===12||month<=3;
+  var saved=null;
+  try{ saved=localStorage.getItem("jarn-snow"); }catch(e){}
+  var reduce=false;
+  try{ reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  var on;
+  if(q==="1") on=true;
+  else if(q==="0"||reduce) on=false;
+  else if(!season) on=false;
+  else on=saved!=="off";
+  document.documentElement.setAttribute("data-snow", on?"1":"0");
 })();
 </script>
 <script>
 (function(){
-  var map={"#thjonusta":"/thjonusta/","#verkefni":"/verkefni/","#taeki":"/taekjakostur/","#um-okkur":"/um-okkur/","#hafa-samband":"/hafa-samband/","#tilbod":"/hafa-samband/#tilbod"};
+  var map={"#thjonusta":"/thjonusta/","#taeki":"/taekjakostur/","#um-okkur":"/um-okkur/","#hafa-samband":"/hafa-samband/","#tilbod":"/hafa-samband/#tilbod"};
   var path=location.pathname;
   if((path==="/"||path==="/index.html")&&map[location.hash]) location.replace(map[location.hash]);
 })();
 </script>
-<meta name="robots" content="noindex, nofollow">
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tækjakostur | Járn verktakar ehf.</title>
 <link rel="canonical" href="https://jarnverk.is/taekjakostur/">
 <link rel="icon" href="/img/logo/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/logo/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/img/logo/apple-touch-icon.png">
-<meta name="description" content="Vörubílar, krókheysisbílar, fjórar hjólavélar, beltavélar, tvær minigröfur og tvær vélhjólbörur. Járn verktakar ehf.">
+<meta name="description" content="Vörubílar, krókheysisbílar, hjólavélar, beltavélar, minigröfur og vélhjólbörur. Járn verktakar ehf.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="is_IS">
 <meta property="og:site_name" content="Járn verktakar ehf.">
 <meta property="og:title" content="Tækjakostur | Járn verktakar ehf.">
-<meta property="og:description" content="Vörubílar, krókheysisbílar, fjórar hjólavélar, beltavélar, tvær minigröfur og tvær vélhjólbörur. Járn verktakar ehf.">
+<meta property="og:description" content="Vörubílar, krókheysisbílar, hjólavélar, beltavélar, minigröfur og vélhjólbörur. Járn verktakar ehf.">
 <meta property="og:url" content="https://jarnverk.is/taekjakostur/">
 <meta property="og:image" content="https://jarnverk.is/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<link rel="preload" href="/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" href="/img/yard/640.avif" imagesrcset="/img/yard/640.avif 640w, /img/yard/768.avif 768w, /img/yard/1024.avif 1024w, /img/yard/1600.avif 1600w" imagesizes="(min-width: 1160px) 1080px, calc(100vw - 40px)" fetchpriority="high">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"GeneralContractor","name":"Járn verktakar ehf.","taxID":"650914-0660","url":"https://jarnverk.is","address":{"@type":"PostalAddress","streetAddress":"Ármúli 24","postalCode":"108","addressLocality":"Reykjavík","addressCountry":"IS"}}
 </script>
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
-<script>document.documentElement.classList.add("js")</script>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-dig" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 40h18"/><path d="M10 40V28l12-14 10 6"/><path d="M32 20l8 10-6 8h-8"/><path d="M34 38l6-8"/></symbol>
-    <symbol id="i-clear" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><path d="M6 36h36"/><path d="M10 36V24h14l6-8h10v20"/><path d="M6 42h8M18 42h8M30 42h12"/></symbol>
-    <symbol id="i-level" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><path d="M4 30h40"/><path d="M4 38h40"/><path d="M12 22l12-10 12 10"/><path d="M24 12v18"/></symbol>
-    <symbol id="i-trench" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 14h12l4 22h8l4-22h12"/><path d="M20 36v0M28 36v0"/><path d="M4 42h40"/></symbol>
-    <symbol id="i-rock" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 38l8-14 8 6 8-16 12 24z"/><path d="M24 4v10M18 8l6 6 6-6"/></symbol>
-    <symbol id="i-drain" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"><path d="M4 16h40v10H4z"/><path d="M12 26v6M24 26v10M36 26v6"/><path d="M8 42h6M20 42h8M34 42h6"/></symbol>
-    <symbol id="i-snow" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><path d="M6 34h36"/><path d="M10 34l6-14h16l6 14"/><path d="M16 20l4-8h8l4 8"/><path d="M8 40h8M20 40h8M32 40h8"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 5h18v14H3z"/><path d="M3 6l9 8 9-8"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="square"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
-  </defs>
-</svg>
-
-<div class="draft"><p>Drög &middot; Hugmyndakynning fyrir Járn verktaka ehf. &middot; Texti og myndir eru dæmi</p></div>
-
+<a class="skip" href="#efni">Fara í efni</a>
 <header>
   <div class="wrap bar">
     <a href="/" class="logo" aria-label="Járn verktakar – forsíða">
       <img src="/img/logo/logo-horizontal-on-dark.svg" alt="Járn" width="177" height="56">
     </a>
-    <button class="burger" id="burger" aria-label="Opna valmynd" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    <button type="button" class="burger" id="burger" aria-label="Opna valmynd" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav id="nav" aria-label="Aðalvalmynd">
       <ul>
         <li><a class="nl" href="/">Forsíða</a></li>
         <li><a class="nl" href="/thjonusta/">Þjónusta</a></li>
-        <li><a class="nl" href="/verkefni/">Verkefni</a></li>
-        <li><a class="nl" href="/taekjakostur/" aria-current="page">Tækjakostur</a></li>
         <li><a class="nl" href="/um-okkur/">Um okkur</a></li>
         <li><a class="nl" href="/hafa-samband/">Hafa samband</a></li>
-        <li><a class="btn btn-primary" href="/hafa-samband/#tilbod">Fá tilboð <span aria-hidden="true">↗</span></a></li>
+        <li><a class="btn" href="/hafa-samband/#tilbod">Óska eftir tilboði</a></li>
       </ul>
     </nav>
   </div>
 </header>
+<main id="efni">
 
-<main>
-<div class="page-head">
-  <div class="wrap">
-    <div class="eyebrow">Járn verktakar</div>
-    <h1>Tækjakostur</h1>
-  </div>
-  <div class="hero-stripe" aria-hidden="true"></div>
-</div>
-<section id="taeki">
-  <div class="wrap">
-    <div class="eyebrow">Tækjakostur</div>
-    <h2 class="sec-title">Bílar og vinnuvélar</h2>
-    <div class="fleet">
-      <article><h3>Vörubílar</h3><p>Flutningur á efni.</p></article>
-      <article><h3>Krókheysisbílar</h3></article>
-      <article><h3>Hjólavélar</h3><p>4</p></article>
-      <article><h3>Beltavél</h3><p>1 · 10 t</p></article>
-      <article><h3>Beltavélar</h3><p>2 · 5,7 t</p></article>
-      <article><h3>Minigröfur</h3><p>2</p></article>
-      <article><h3>Vélhjólbörur</h3><p>2</p></article>
+<div class="page-head"><div class="wrap"><h1>Tækjakostur</h1></div></div>
+<section>
+  <div class="wrap equip">
+    <div class="sec-head">
+      <h2>Tegundir tækja</h2>
+      <p>Þessi tæki erum við með.</p>
     </div>
-    <p class="note">Einnig erum við með ýmsan annan búnað.</p>
+    <figure class="yard">
+      <picture>
+        <source type="image/avif" srcset="/img/yard/640.avif 640w, /img/yard/768.avif 768w, /img/yard/1024.avif 1024w, /img/yard/1600.avif 1600w" sizes="(min-width: 1160px) 1080px, calc(100vw - 40px)">
+        <source type="image/webp" srcset="/img/yard/640.webp 640w, /img/yard/768.webp 768w, /img/yard/1024.webp 1024w, /img/yard/1600.webp 1600w" sizes="(min-width: 1160px) 1080px, calc(100vw - 40px)">
+        <img src="/img/yard/1024.jpg" srcset="/img/yard/640.jpg 640w, /img/yard/768.jpg 768w, /img/yard/1024.jpg 1024w, /img/yard/1600.jpg 1600w" sizes="(min-width: 1160px) 1080px, calc(100vw - 40px)" width="1600" height="924" alt="Vörubílar, krókheysisgámar og vinnuvélar Járn verktaka á athafnasvæði í snjó" decoding="async" fetchpriority="high">
+      </picture>
+    </figure>
+    <ul class="fleet">
+      <li><h3>Vörubílar</h3></li>
+      <li><h3>Krókheysisbílar</h3></li>
+      <li><h3>Hjólavélar</h3></li>
+      <li><h3>Beltavélar</h3></li>
+      <li><h3>Minigröfur</h3></li>
+      <li><h3>Vélhjólbörur</h3></li>
+    </ul>
+    <p class="note">Auk þess notum við ýmsan annan búnað.</p>
+    <p class="equip-cta"><a class="btn" href="/hafa-samband/#tilbod">Óska eftir tilboði</a></p>
+    <div class="photo-grid">
+      <figure class="shot pos-mini">
+        <picture>
+          <source type="image/avif" srcset="/img/yard/smagrafa-640.avif 640w, /img/yard/smagrafa-768.avif 768w, /img/yard/smagrafa-1024.avif 1024w, /img/yard/smagrafa-1536.avif 1536w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)">
+          <source type="image/webp" srcset="/img/yard/smagrafa-640.webp 640w, /img/yard/smagrafa-768.webp 768w, /img/yard/smagrafa-1024.webp 1024w, /img/yard/smagrafa-1536.webp 1536w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)">
+          <img src="/img/yard/smagrafa-1024.jpg" srcset="/img/yard/smagrafa-640.jpg 640w, /img/yard/smagrafa-768.jpg 768w, /img/yard/smagrafa-1024.jpg 1024w, /img/yard/smagrafa-1536.jpg 1536w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)" width="1536" height="2048" alt="Smágrafa á kerru á athafnasvæði Járn verktaka í snjó" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <figure class="shot pos-wheel">
+        <picture>
+          <source type="image/avif" srcset="/img/yard/hjolagrafa-640.avif 640w, /img/yard/hjolagrafa-768.avif 768w, /img/yard/hjolagrafa-1024.avif 1024w, /img/yard/hjolagrafa-1600.avif 1600w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)">
+          <source type="image/webp" srcset="/img/yard/hjolagrafa-640.webp 640w, /img/yard/hjolagrafa-768.webp 768w, /img/yard/hjolagrafa-1024.webp 1024w, /img/yard/hjolagrafa-1600.webp 1600w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)">
+          <img src="/img/yard/hjolagrafa-1024.jpg" srcset="/img/yard/hjolagrafa-640.jpg 640w, /img/yard/hjolagrafa-768.jpg 768w, /img/yard/hjolagrafa-1024.jpg 1024w, /img/yard/hjolagrafa-1600.jpg 1600w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)" width="1600" height="1032" alt="Hjólagrafa í snjó" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <figure class="shot pos-loader">
+        <picture>
+          <source type="image/avif" srcset="/img/yard/hjolaskofla-640.avif 640w, /img/yard/hjolaskofla-768.avif 768w, /img/yard/hjolaskofla-1024.avif 1024w, /img/yard/hjolaskofla-1536.avif 1536w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)">
+          <source type="image/webp" srcset="/img/yard/hjolaskofla-640.webp 640w, /img/yard/hjolaskofla-768.webp 768w, /img/yard/hjolaskofla-1024.webp 1024w, /img/yard/hjolaskofla-1536.webp 1536w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)">
+          <img src="/img/yard/hjolaskofla-1024.jpg" srcset="/img/yard/hjolaskofla-640.jpg 640w, /img/yard/hjolaskofla-768.jpg 768w, /img/yard/hjolaskofla-1024.jpg 1024w, /img/yard/hjolaskofla-1536.jpg 1536w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)" width="1536" height="1598" alt="Hjólaskófla með snjótönn" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <figure class="shot pos-side">
+        <picture>
+          <source type="image/avif" srcset="/img/yard/hjolaskofla-hlid-640.avif 640w, /img/yard/hjolaskofla-hlid-768.avif 768w, /img/yard/hjolaskofla-hlid-1024.avif 1024w, /img/yard/hjolaskofla-hlid-1600.avif 1600w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)">
+          <source type="image/webp" srcset="/img/yard/hjolaskofla-hlid-640.webp 640w, /img/yard/hjolaskofla-hlid-768.webp 768w, /img/yard/hjolaskofla-hlid-1024.webp 1024w, /img/yard/hjolaskofla-hlid-1600.webp 1600w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)">
+          <img src="/img/yard/hjolaskofla-hlid-1024.jpg" srcset="/img/yard/hjolaskofla-hlid-640.jpg 640w, /img/yard/hjolaskofla-hlid-768.jpg 768w, /img/yard/hjolaskofla-hlid-1024.jpg 1024w, /img/yard/hjolaskofla-hlid-1600.jpg 1600w" sizes="(min-width: 701px) 540px, calc(100vw - 32px)" width="1600" height="1056" alt="Hjólaskófla með snjótönn á athafnasvæði Járn verktaka" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+    </div>
   </div>
 </section>
 </main>
-
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -116,7 +145,7 @@
         <p>Við leggjum grunninn.</p>
       </div>
       <div>
-        <h5>Þjónusta</h5>
+        <p class="foot-title">Þjónusta</p>
         <ul>
           <li><a href="/thjonusta/#lagna-thjonusta">Lagnaþjónusta</a></li>
           <li><a href="/thjonusta/#jardvegsthjonusta">Jarðvegsþjónusta</a></li>
@@ -126,25 +155,23 @@
         </ul>
       </div>
       <div>
-        <h5>Upplýsingar</h5>
+        <p class="foot-title">Upplýsingar</p>
         <ul>
           <li><a href="/um-okkur/">Um okkur</a></li>
-          <li><a href="/verkefni/">Verkefni</a></li>
           <li><a href="/taekjakostur/">Tækjakostur</a></li>
           <li><a href="/hafa-samband/">Hafa samband</a></li>
         </ul>
       </div>
       <div>
-        <h5>Samband</h5>
-        <p>Ármúli 24<br>108 Reykjavík<br>kt. 650914-0660<br><a href="https://jarnverk.is">jarnverk.is</a></p>
+        <p class="foot-title">Samband</p>
+        <p>Ármúli 24<br>108 Reykjavík<br>Kennitala 650914-0660<br><a href="https://jarnverk.is">jarnverk.is</a></p>
       </div>
     </div>
-    <div class="legal"><span>&copy; 2026 Járn verktakar ehf. &middot; jarnverk.is</span><span>Drög – hugmyndakynning</span></div>
+    <div class="legal"><span>&copy; 2026 Járn verktakar ehf. &middot; jarnverk.is</span></div>
     <p class="studio">Vefsíða: <a href="https://wobo.is" rel="noopener">WOBO</a></p>
   </div>
 </footer>
-
 <script src="/js/site.js" defer></script>
-<nav class="dock" aria-label="Flýtileiðir"><a class="btn btn-primary" href="/hafa-samband/#tilbod">Fá tilboð</a></nav>
+<nav class="dock" aria-label="Flýtileiðir"><a class="btn" href="/hafa-samband/#tilbod">Óska eftir tilboði</a></nav>
 </body>
 </html>
