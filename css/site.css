@@ -55,6 +55,10 @@ nav .btn{margin-left:8px;padding-inline:14px;font-size:16px}
 .yard{margin:0 0 32px}
 .hero .yard{margin:0}
 .yard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 68%;display:block;background:var(--bg2);border-left:8px solid var(--accent)}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:48px}
+.photo-grid .wide{grid-column:1 / -1}
+.shot{margin:0}
+.shot img{width:100%;height:auto;display:block;background:var(--bg2)}
 .rule{height:10px;background:repeating-linear-gradient(-45deg,var(--accent) 0 14px,#111 14px 28px)}
 
 section{padding:clamp(56px,7vw,88px) 0}
@@ -169,6 +173,8 @@ footer{border-top:6px solid var(--accent);padding:48px 0 28px;background:var(--b
 }
 @media (max-width:700px){
   .wrap{width:calc(100% - 32px)}
+  .photo-grid{grid-template-columns:1fr}
+  .photo-grid .wide{grid-column:auto}
   .svc{grid-template-columns:1fr;gap:4px}
   .client-row{grid-template-columns:1fr 1fr}
   .fields{grid-template-columns:1fr}
