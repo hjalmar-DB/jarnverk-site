@@ -1,7 +1,22 @@
 "use strict";
 
 const assert = require("assert");
-const { parseMultipart, validate, looksLike, createServer } = require("./server");
+const { parseMultipart, validate, looksLike, smtpOptions, createServer } = require("./server");
+
+process.env.SMTP_HOST = "smtp-relay.gmail.com";
+process.env.SMTP_PORT = "587";
+process.env.SMTP_SECURE = "false";
+delete process.env.SMTP_USER;
+delete process.env.SMTP_PASS;
+const relay = smtpOptions();
+assert.strictEqual(relay.secure, false);
+assert.strictEqual(relay.requireTLS, true);
+assert.strictEqual(relay.port, 587);
+assert.strictEqual(relay.name, "jarnverk.is");
+assert.strictEqual(relay.auth, undefined);
+delete process.env.SMTP_HOST;
+delete process.env.SMTP_PORT;
+delete process.env.SMTP_SECURE;
 
 function multipart(fields, files) {
   const boundary = "----jarnverkboundary";

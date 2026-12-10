@@ -185,6 +185,22 @@ function validate(parts) {
   return { fields, files };
 }
 
+function smtpOptions() {
+  const port = Number(process.env.SMTP_PORT || 587);
+  const secure = process.env.SMTP_SECURE === "true" || port === 465;
+  const options = {
+    host: process.env.SMTP_HOST,
+    port,
+    secure,
+    requireTLS: !secure,
+    name: process.env.SMTP_NAME || "jarnverk.is"
+  };
+  if (process.env.SMTP_USER) {
+    options.auth = { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS || "" };
+  }
+  return options;
+}
+
 async function deliver(fields, files) {
   const to = process.env.QUOTE_TO;
   const host = process.env.SMTP_HOST;
@@ -209,15 +225,10 @@ async function deliver(fields, files) {
     fields.lysing,
     fields.athugasemd ? "\nAthugasemd:\n" + fields.athugasemd : ""
   ].filter(Boolean);
-  const transport = nodemailer.createTransport({
-    host,
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: process.env.SMTP_SECURE === "true" || String(process.env.SMTP_PORT || "") === "465",
-    auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS || "" } : undefined
-  });
+  const transport = nodemailer.createTransport(smtpOptions());
   try {
     await transport.sendMail({
-      from: process.env.QUOTE_FROM || process.env.SMTP_USER || to,
+      from: process.env.QUOTE_FROM || "jarnverk@jarnverk.is",
       to,
       replyTo: fields.netfang,
       subject: "Tilboðsbeiðni – " + fields.nafn,
@@ -364,6 +375,7 @@ module.exports = {
   parseMultipart,
   validate,
   looksLike,
+  smtpOptions,
   deliver,
   handleQuote
 };

@@ -123,8 +123,17 @@
       if (first) first.focus();
       return;
     }
-    if (button) { button.disabled = true; button.setAttribute("aria-busy", "true"); }
-    fetch(form.action || "/api/tilbod", { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
+    var buttonLabel = button ? button.textContent : "";
+    if (button) {
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      button.textContent = "Sendi...";
+    }
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 75000);
+    var fetchOpts = { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } };
+    if (ctrl) fetchOpts.signal = ctrl.signal;
+    fetch(form.action || "/api/tilbod", fetchOpts)
       .then(function(res){
         return res.json().catch(function(){ return null; }).then(function(data){
           return { status: res.status, data: data };
@@ -152,7 +161,12 @@
         showError(form, err, "Ekki tókst að senda beiðnina. Reyndu aftur síðar.");
       })
       .then(function(){
-        if (button) { button.disabled = false; button.removeAttribute("aria-busy"); }
+        clearTimeout(timer);
+        if (button && !button.hidden) {
+          button.disabled = false;
+          button.removeAttribute("aria-busy");
+          button.textContent = buttonLabel;
+        }
       });
   }
 
