@@ -40,6 +40,24 @@
     burger.addEventListener("click", function(){ setOpen(!nav.classList.contains("open")); });
     nav.addEventListener("click", function(e){ if (e.target.closest("a")) setOpen(false); });
   }
+  if (header) {
+    function stuck(){ header.classList.toggle("is-stuck", window.scrollY > 8); }
+    stuck();
+    window.addEventListener("scroll", stuck, {passive:true});
+  }
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    var reveal = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        reveal.unobserve(entry.target);
+      });
+    }, {threshold:0.01});
+    document.querySelectorAll("main > section:not(.hero), .close-band").forEach(function(el){
+      el.classList.add("reveal");
+      reveal.observe(el);
+    });
+  }
 
   var TYPES = {
     lagna: "Lagnaþjónusta í jörðu",
