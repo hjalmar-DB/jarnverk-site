@@ -54,9 +54,8 @@ nav .btn{margin-left:8px;padding-inline:14px;font-size:16px}
 .hero-note{margin:28px 0 0;color:var(--muted);font-size:16px}
 .yard{margin:0 0 32px}
 .hero .yard{margin:0}
-.yard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 68%;display:block;background:var(--bg2);border-left:8px solid var(--accent)}
-.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:48px}
-.photo-grid .wide{grid-column:1 / -1}
+.yard img{width:100%;height:auto;display:block;background:var(--bg2);border-left:8px solid var(--accent)}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px;align-items:start}
 .shot{margin:0}
 .shot img{width:100%;height:auto;display:block;background:var(--bg2)}
 .rule{height:10px;background:repeating-linear-gradient(-45deg,var(--accent) 0 14px,#111 14px 28px)}
@@ -173,20 +172,28 @@ footer{border-top:6px solid var(--accent);padding:48px 0 28px;background:var(--b
 }
 @media (max-width:700px){
   .wrap{width:calc(100% - 32px)}
-  .photo-grid{grid-template-columns:1fr}
-  .photo-grid .wide{grid-column:auto}
   .svc{grid-template-columns:1fr;gap:4px}
   .client-row{grid-template-columns:1fr 1fr}
   .fields{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr}
-  .fleet li{flex-direction:column;gap:4px}
+  .fleet h3{font-size:26px}
+  .fleet li{padding:12px 0}
+  .page-head{padding:28px 0}
+  .page-head h1{font-size:44px}
   .hero-cta .btn,.snow-banner-cta .btn{width:100%}
   body{font-size:17px}
 }
 @media (max-width:780px){
-  body{padding-bottom:84px}
-  .dock{display:flex;position:fixed;left:0;right:0;top:calc(100vh - 68px);top:calc(100dvh - 68px);z-index:80;height:68px;box-sizing:border-box;padding:10px 16px;background:var(--bg);border-top:1px solid var(--line)}
-  .dock .btn{flex:1;height:48px;font-size:16px}
+  html{scroll-padding-bottom:96px}
+  body{padding-bottom:96px}
+  .dock{display:flex;position:fixed;left:0;right:0;top:calc(100vh - 76px);top:calc(100dvh - 76px);z-index:80;height:76px;box-sizing:border-box;padding:12px 16px;background:var(--bg);border-top:1px solid var(--line)}
+  .dock .btn{flex:1;height:48px;max-width:100%;font-size:16px}
+  .equip{display:flex;flex-direction:column}
+  .equip .fleet{order:1}
+  .equip .note{order:2}
+  .equip .equip-cta{order:3}
+  .equip .yard{order:4;margin:28px 0 0}
+  .equip .photo-grid{order:5}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
