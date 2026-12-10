@@ -16,7 +16,7 @@ services:
         value: max-age=63072000; includeSubDomains
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self' 'sha256-tKHiEkGqi61ywbubAH2Bnn1E2yQwTgdKHkgLOM/CdVM=' 'sha256-cr/s94cCMn/3y++s+k+ySAAkTVY8Jwcs4fzudzNQqCU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        value: "default-src 'self'; script-src 'self' 'sha256-37y/2S6k40JPmsFu0P2ttPrPdzhl8AgYKMrvzM3B950=' 'sha256-+gKLBfBdlJckXU+3+GDu6SiDsLFWsAZnu3yqzz51R2U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
       - path: /*
         name: X-Frame-Options
         value: DENY

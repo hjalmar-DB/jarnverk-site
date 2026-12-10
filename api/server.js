@@ -170,7 +170,7 @@ function validate(parts) {
   if (!fields.tegund || !TYPES[fields.tegund]) missing.push("tegund verkefnis");
   if (!fields.lysing) missing.push("lýsingu");
   const notes = [];
-  if (files.length > MAX_FILES) notes.push("Mest má hlaða upp fimm skrám.");
+  if (files.length > MAX_FILES) notes.push("Ekki er hægt að hlaða upp fleiri en fimm skrám.");
   files.forEach((file) => {
     const kind = extKind(file.filename);
     if (!kind || !looksLike(file.body, kind)) notes.push("Aðeins má hlaða upp JPG, PNG, WEBP eða PDF.");
@@ -189,13 +189,13 @@ async function deliver(fields, files) {
   const to = process.env.QUOTE_TO;
   const host = process.env.SMTP_HOST;
   if (!to || !host) {
-    return { status: 503, error: "Beiðnin var ekki send. Móttaka tilboða er ekki virk." };
+    return { status: 503, error: "Ekki tókst að senda beiðnina. Reyndu aftur síðar." };
   }
   let nodemailer;
   try {
     nodemailer = require("nodemailer");
   } catch (err) {
-    return { status: 503, error: "Beiðnin var ekki send. Móttaka tilboða er ekki virk." };
+    return { status: 503, error: "Ekki tókst að senda beiðnina. Reyndu aftur síðar." };
   }
   const lines = [
     "Nafn: " + fields.nafn,

@@ -8,8 +8,8 @@ Quote requests are handled by `api/server.js`. The static site posts to `/api/ti
 
 - `/` Forsíða
 - `/thjonusta/` Þjónusta
-- `/verkefni/` Verkefni
-- `/verkefni/verk/` Verk, þegar færsla er til
+- `/verkefni/` Verkefni, falin þar til `js/projects.js` hefur staðfesta færslu
+- `/verkefni/verk/` Verk, sömuleiðis falið þar til færsla er til
 - `/taekjakostur/` Tækjakostur
 - `/um-okkur/` Um okkur
 - `/hafa-samband/` Hafa samband

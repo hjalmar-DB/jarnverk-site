@@ -1,23 +1,40 @@
 <!DOCTYPE html>
 <html lang="is">
 <head>
+<meta charset="utf-8">
 <script>
 (function(){
   var h=location.hostname;
   if(h==="jarnverktakar.is"||h==="www.jarnverktakar.is"||h==="www.jarnverk.is"){
     location.replace("https://jarnverk.is"+location.pathname+location.search+location.hash);
   }
+  var q=new URLSearchParams(location.search).get("snow");
+  var month=1;
+  try{
+    var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Atlantic/Reykjavik",month:"numeric"}).formatToParts(new Date());
+    for(var i=0;i<parts.length;i++) if(parts[i].type==="month") month=Number(parts[i].value);
+  }catch(e){ month=new Date().getUTCMonth()+1; }
+  var season=month===11||month===12||month<=3;
+  var saved=null;
+  try{ saved=localStorage.getItem("jarn-snow"); }catch(e){}
+  var reduce=false;
+  try{ reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  var on;
+  if(q==="1") on=true;
+  else if(q==="0"||reduce) on=false;
+  else if(!season) on=false;
+  else on=saved!=="off";
+  document.documentElement.setAttribute("data-snow", on?"1":"0");
 })();
 </script>
 <script>
 (function(){
-  var map={"#thjonusta":"/thjonusta/","#verkefni":"/verkefni/","#taeki":"/taekjakostur/","#um-okkur":"/um-okkur/","#hafa-samband":"/hafa-samband/","#tilbod":"/hafa-samband/#tilbod"};
+  var map={"#thjonusta":"/thjonusta/","#taeki":"/taekjakostur/","#um-okkur":"/um-okkur/","#hafa-samband":"/hafa-samband/","#tilbod":"/hafa-samband/#tilbod"};
   var path=location.pathname;
   if((path==="/"||path==="/index.html")&&map[location.hash]) location.replace(map[location.hash]);
 })();
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jarðvinna og lagnaþjónusta í jörðu | Járn verktakar ehf.</title>
 <link rel="canonical" href="https://jarnverk.is/">
@@ -54,7 +71,6 @@
       <ul>
         <li><a class="nl" href="/" aria-current="page">Forsíða</a></li>
         <li><a class="nl" href="/thjonusta/">Þjónusta</a></li>
-        <li><a class="nl" href="/verkefni/">Verkefni</a></li>
         <li><a class="nl" href="/um-okkur/">Um okkur</a></li>
         <li><a class="nl" href="/hafa-samband/">Hafa samband</a></li>
         <li><a class="btn" href="#tilbod">Óska eftir tilboði</a></li>
@@ -62,10 +78,10 @@
     </nav>
   </div>
 </header>
-<button type="button" class="snow-toggle" id="snow-toggle" hidden>Slökkva á snjó</button>
+<button type="button" class="snow-toggle" id="snow-toggle">Slökkva á snjó</button>
 <main id="efni">
 
-<aside class="snow-banner" id="snow-banner" hidden>
+<aside class="snow-banner" id="snow-banner">
   <div class="wrap snow-banner-in">
     <div>
       <h2>Snjóþjónusta í vetur</h2>
@@ -81,10 +97,9 @@
   <div class="wrap hero-grid">
     <div class="hero-in">
       <h1>Jarðvinna og lagnaþjónusta í jörðu.</h1>
-      <p class="sub">Járn verktakar sinna jarðvinnu, lagnaþjónustu og fjölbreyttum verkefnum fyrir fyrirtæki, stofnanir og einstaklinga.</p>
+      <p class="sub">Járn verktakar sinna jarðvinnu og lagnaþjónustu fyrir fyrirtæki, stofnanir og einstaklinga.</p>
       <div class="hero-cta">
         <a class="btn" href="#tilbod">Óska eftir tilboði</a>
-        <a class="btn btn-ghost" href="/verkefni/">Skoða verkefni</a>
       </div>
       <p class="hero-note">Reykjavík · Frá 2014</p>
     </div>
@@ -136,7 +151,7 @@
         <div>
           
           <h3>Húsgrunnar</h3>
-          <p>Við mokum og undirbúum fyrir húsgrunna.</p>
+          <p>Við mokum fyrir húsgrunna og undirbúum þá.</p>
           <p class="svc-links"><a href="/thjonusta/#husgrunnar">Skoða þjónustu</a><a href="/hafa-samband/?tegund=husgrunnar#tilbod">Óska eftir tilboði</a></p>
         </div>
       </article>
@@ -145,7 +160,7 @@
         <div>
           
           <h3>Drenlagnir</h3>
-          <p>Við leggjum drenlagnir við hús og lóðir.</p>
+          <p>Við leggjum drenlagnir við hús og á lóðum.</p>
           <p class="svc-links"><a href="/thjonusta/#drenlagnir">Skoða þjónustu</a><a href="/hafa-samband/?tegund=dren#tilbod">Óska eftir tilboði</a></p>
         </div>
       </article>
@@ -179,13 +194,13 @@
     <dl class="facts">
       <div><dt>Staðsetning</dt><dd>Ármúli 24, 108 Reykjavík</dd></div>
       <div><dt>Kennitala</dt><dd>650914-0660</dd></div>
-      <div><dt>Rekstur</dt><dd>Frá 2014</dd></div>
+      <div><dd>Starfað frá 2014</dd></div>
     </dl>
   </div>
 </section>
 <section class="clients" aria-labelledby="clients-title">
   <div class="wrap">
-    <h2 id="clients-title">Fyrirtæki sem hafa treyst okkur</h2>
+    <h2 id="clients-title">Við höfum unnið fyrir</h2>
     <ul class="client-row" data-clients></ul>
   </div>
 </section>
@@ -193,7 +208,7 @@
   <div class="wrap cta-grid">
     <div>
       <h2 id="tilbod-title">Óska eftir tilboði</h2>
-      <p>Sendu okkur lýsingu á verkinu og við höfum samband með tilboð.</p>
+      <p>Sendu okkur lýsingu á verkinu og við gerum þér tilboð.</p>
       <ul class="contact-list">
         <li>Ármúli 24, 108 Reykjavík</li>
         <li>Kennitala 650914-0660</li>
@@ -226,14 +241,13 @@
           </div>
           <div><label for="upphaf">Áætlaður upphafsdagur</label><input id="upphaf" name="upphaf" type="date"></div>
           <div class="full"><label for="lysing">Lýsing á verkefninu *</label><textarea id="lysing" name="lysing" required></textarea></div>
-          <div class="full"><label for="athugasemd">Athugasemd</label><textarea id="athugasemd" name="athugasemd"></textarea></div>
-          <div class="full"><label for="skrar">Ljósmyndir, teikningar eða PDF</label><input id="skrar" name="skrar" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple><p class="hint">JPG, PNG, WEBP eða PDF. Mest fimm skrár og 10 MB á hverja skrá.</p></div>
+          <div class="full"><label for="athugasemd">Aðrar athugasemdir</label><textarea id="athugasemd" name="athugasemd"></textarea></div>
+          <div class="full"><label for="skrar">Ljósmyndir, teikningar eða PDF</label><input id="skrar" name="skrar" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple><p class="hint">JPG, PNG, WEBP eða PDF. Hámark fimm skrár, mest 10 MB hver.</p></div>
         </div>
-        <p class="privacy">Í beiðninni eru nafn, netfang, símanúmer, staðsetning, lýsing og þær skrár sem þú velur. Skrár eru ekki geymdar á vefnum. Beiðni er aðeins send þegar móttaka er virk.</p>
+        <p class="privacy">Í beiðninni eru nafn, netfang, símanúmer, staðsetning, lýsing og þær skrár sem þú velur.</p>
         <button class="btn" type="submit">Óska eftir tilboði</button>
         <div class="success" tabindex="-1" hidden>
           <h3>Beiðnin er send</h3>
-          <p>Beiðnin hefur verið send.</p>
         </div>
         <noscript><p>Til að senda beiðni þarf vafrinn að keyra skriftu.</p></noscript>
       </form>
@@ -262,7 +276,6 @@
         <p class="foot-title">Upplýsingar</p>
         <ul>
           <li><a href="/um-okkur/">Um okkur</a></li>
-          <li><a href="/verkefni/">Verkefni</a></li>
           <li><a href="/taekjakostur/">Tækjakostur</a></li>
           <li><a href="/hafa-samband/">Hafa samband</a></li>
         </ul>
@@ -273,7 +286,6 @@
       </div>
     </div>
     <div class="legal"><span>&copy; 2026 Járn verktakar ehf. &middot; jarnverk.is</span></div>
-    <p class="credits">Merki viðskiptavina eru af vefjum þeirra.</p>
     <p class="studio">Vefsíða: <a href="https://wobo.is" rel="noopener">WOBO</a></p>
   </div>
 </footer>

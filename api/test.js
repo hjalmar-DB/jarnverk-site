@@ -65,7 +65,7 @@ server.listen(port, "127.0.0.1", async () => {
   const data = await response.json();
   assert.strictEqual(response.status, 503);
   assert.strictEqual(data.ok, false);
-  assert.match(data.error, /ekki send/);
+  assert.match(data.error, /Ekki tókst að senda/);
   assert.doesNotMatch(JSON.stringify(data), /Takk/);
   const health = await fetch("http://127.0.0.1:" + port + "/api/health");
   const healthJson = await health.json();

@@ -1,23 +1,40 @@
 <!DOCTYPE html>
 <html lang="is">
 <head>
+<meta charset="utf-8">
 <script>
 (function(){
   var h=location.hostname;
   if(h==="jarnverktakar.is"||h==="www.jarnverktakar.is"||h==="www.jarnverk.is"){
     location.replace("https://jarnverk.is"+location.pathname+location.search+location.hash);
   }
+  var q=new URLSearchParams(location.search).get("snow");
+  var month=1;
+  try{
+    var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Atlantic/Reykjavik",month:"numeric"}).formatToParts(new Date());
+    for(var i=0;i<parts.length;i++) if(parts[i].type==="month") month=Number(parts[i].value);
+  }catch(e){ month=new Date().getUTCMonth()+1; }
+  var season=month===11||month===12||month<=3;
+  var saved=null;
+  try{ saved=localStorage.getItem("jarn-snow"); }catch(e){}
+  var reduce=false;
+  try{ reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+  var on;
+  if(q==="1") on=true;
+  else if(q==="0"||reduce) on=false;
+  else if(!season) on=false;
+  else on=saved!=="off";
+  document.documentElement.setAttribute("data-snow", on?"1":"0");
 })();
 </script>
 <script>
 (function(){
-  var map={"#thjonusta":"/thjonusta/","#verkefni":"/verkefni/","#taeki":"/taekjakostur/","#um-okkur":"/um-okkur/","#hafa-samband":"/hafa-samband/","#tilbod":"/hafa-samband/#tilbod"};
+  var map={"#thjonusta":"/thjonusta/","#taeki":"/taekjakostur/","#um-okkur":"/um-okkur/","#hafa-samband":"/hafa-samband/","#tilbod":"/hafa-samband/#tilbod"};
   var path=location.pathname;
   if((path==="/"||path==="/index.html")&&map[location.hash]) location.replace(map[location.hash]);
 })();
 </script>
 <meta name="robots" content="noindex, nofollow">
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verkefni | Járn verktakar ehf.</title>
 <link rel="canonical" href="https://jarnverk.is/verkefni/">
@@ -53,7 +70,6 @@
       <ul>
         <li><a class="nl" href="/">Forsíða</a></li>
         <li><a class="nl" href="/thjonusta/">Þjónusta</a></li>
-        <li><a class="nl" href="/verkefni/" aria-current="page">Verkefni</a></li>
         <li><a class="nl" href="/um-okkur/">Um okkur</a></li>
         <li><a class="nl" href="/hafa-samband/">Hafa samband</a></li>
         <li><a class="btn" href="/hafa-samband/#tilbod">Óska eftir tilboði</a></li>
@@ -94,7 +110,6 @@
         <p class="foot-title">Upplýsingar</p>
         <ul>
           <li><a href="/um-okkur/">Um okkur</a></li>
-          <li><a href="/verkefni/">Verkefni</a></li>
           <li><a href="/taekjakostur/">Tækjakostur</a></li>
           <li><a href="/hafa-samband/">Hafa samband</a></li>
         </ul>

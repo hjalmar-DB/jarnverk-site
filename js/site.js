@@ -1,5 +1,33 @@
 (function(){
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var publishedNow = (window.JARN_PROJECTS || []).filter(function(p){ return p && p.published && p.slug && p.title; });
+  var workPath = /\/verkefni(\/|$)/.test(location.pathname);
+  if (workPath && !publishedNow.length) {
+    location.replace("/");
+    return;
+  }
+  if (publishedNow.length) {
+    var thj = document.querySelector('#nav a[href="/thjonusta/"]');
+    if (thj && thj.parentNode && thj.parentNode.parentNode && !document.querySelector('#nav a[href="/verkefni/"]')) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.className = "nl";
+      a.href = "/verkefni/";
+      a.textContent = "Verkefni";
+      if (workPath) a.setAttribute("aria-current", "page");
+      li.appendChild(a);
+      thj.parentNode.parentNode.insertBefore(li, thj.parentNode.nextSibling);
+    }
+    var info = document.querySelector("footer a[href='/um-okkur/']");
+    if (info && info.parentNode && info.parentNode.parentNode && !document.querySelector("footer a[href='/verkefni/']")) {
+      var fli = document.createElement("li");
+      var fa = document.createElement("a");
+      fa.href = "/verkefni/";
+      fa.textContent = "Verkefni";
+      fli.appendChild(fa);
+      info.parentNode.parentNode.insertBefore(fli, info.parentNode.nextSibling);
+    }
+  }
   var header = document.querySelector("body > header");
   var burger = document.getElementById("burger");
   var nav = document.getElementById("nav");
@@ -78,7 +106,7 @@
     if (files && files.files) {
       var allowed = {"image/jpeg":1,"image/png":1,"image/webp":1,"application/pdf":1};
       var badType = false, badSize = false;
-      if (files.files.length > 5) notes.push("Mest má hlaða upp fimm skrám.");
+      if (files.files.length > 5) notes.push("Ekki er hægt að hlaða upp fleiri en fimm skrám.");
       for (var i = 0; i < files.files.length; i++) {
         var f = files.files[i];
         if (f.type && !allowed[f.type]) badType = true;
@@ -117,11 +145,11 @@
         }
         var message = result.data && result.data.error
           ? result.data.error
-          : "Beiðnin var ekki send. Móttaka tilboða er ekki virk.";
+          : "Ekki tókst að senda beiðnina. Reyndu aftur síðar.";
         showError(form, err, message);
       })
       .catch(function(){
-        showError(form, err, "Beiðnin var ekki send. Móttaka tilboða er ekki virk.");
+        showError(form, err, "Ekki tókst að senda beiðnina. Reyndu aftur síðar.");
       })
       .then(function(){
         if (button) { button.disabled = false; button.removeAttribute("aria-busy"); }
